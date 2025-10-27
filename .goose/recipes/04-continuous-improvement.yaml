@@ -1,0 +1,79 @@
+---
+name: continuous-improvement
+description: Hourly incremental improvements and optimizations
+version: 1.0.0
+schedule: "0 * * * *"  # Every hour
+
+metadata:
+  category: optimization
+  framework: superclaude
+  priority: low
+  duration_minutes: 5-10
+
+steps:
+  - name: Quick Analysis
+    action: analyze
+    flags:
+      - --token-efficient
+      - --uc
+    script: |
+      echo "🔍 Running hourly improvement scan"
+
+      # Check for recent git changes
+      if git rev-parse --git-dir > /dev/null 2>&1; then
+        echo "Git repository detected"
+        git diff --stat HEAD~1 2>/dev/null || echo "No recent commits"
+      else
+        echo "Not a git repository"
+      fi
+
+      echo "✓ Quick analysis completed"
+
+  - name: Auto-Improve
+    action: optimize
+    flags:
+      - --improve
+      - --safe-mode
+    script: |
+      echo "Auto-improvement placeholder"
+      echo "To implement: Run automated code quality tools"
+      echo "  - ESLint auto-fix"
+      echo "  - Prettier formatting"
+      echo "  - Type checking"
+      echo "✓ Auto-improve logged"
+
+  - name: Lint & Format
+    action: quality
+    script: |
+      # Run linting and formatting if npm/pnpm available
+      if command -v pnpm &> /dev/null; then
+        echo "Running pnpm lint & format..."
+        pnpm lint --fix 2>/dev/null || echo "No lint script found"
+        pnpm format 2>/dev/null || echo "No format script found"
+      elif command -v npm &> /dev/null; then
+        echo "Running npm lint & format..."
+        npm run lint --fix 2>/dev/null || echo "No lint script found"
+        npm run format 2>/dev/null || echo "No format script found"
+      else
+        echo "npm/pnpm not available, skipping lint/format"
+      fi
+
+  - name: Update Types
+    action: types
+    script: |
+      # Update TypeScript types if available
+      if command -v pnpm &> /dev/null; then
+        pnpm tsc --noEmit 2>/dev/null || echo "TypeScript not configured"
+      elif command -v npm &> /dev/null && [ -f "tsconfig.json" ]; then
+        npx tsc --noEmit 2>/dev/null || echo "TypeScript check failed"
+      else
+        echo "TypeScript not available"
+      fi
+
+outputs:
+  - Auto-applied safe improvements
+  - Updated types and formatting
+
+notifications:
+  success: "✅ Hourly improvement: {{improvements_count}} changes"
+  failure: "❌ Improvement failed: {{error}}"

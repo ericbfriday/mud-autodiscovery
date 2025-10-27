@@ -1,0 +1,90 @@
+---
+name: daily-mud-discovery
+description: Automated daily MUD discovery and cataloging
+version: 1.0.0
+schedule: "0 9 * * *"  # Daily at 9:00 AM
+
+metadata:
+  category: research
+  framework: superclaude
+  priority: high
+  duration_minutes: 15-20
+
+steps:
+  - name: Initialize Session
+    action: load_context
+    script: |
+      echo "🚀 Starting Daily MUD Discovery"
+      echo "Session: mud-discovery-session-$(date +%Y%m%d)"
+      echo "Timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      # Ensure directories exist
+      mkdir -p claudedocs/research test-logs
+
+  - name: Execute Research
+    action: deep_research
+    flags:
+      - --research
+      - --delegate
+      - --token-efficient
+    script: |
+      # NOTE: This is a placeholder for Tavily-based research
+      # In production, this would use Tavily API or Goose CLI
+
+      discovery_file="claudedocs/research/discovery-$(date +%Y-%m-%d).md"
+
+      echo "# MUD Discovery Report" > "$discovery_file"
+      echo "**Date**: $(date +%Y-%m-%d)" >> "$discovery_file"
+      echo "**Status**: Research Placeholder" >> "$discovery_file"
+      echo "" >> "$discovery_file"
+      echo "## Search Query" >> "$discovery_file"
+      echo "Active MUD servers 2025 telnet accessible" >> "$discovery_file"
+      echo "" >> "$discovery_file"
+      echo "## Findings" >> "$discovery_file"
+      echo "- This is a placeholder for automated Tavily research" >> "$discovery_file"
+      echo "- To enable: Configure TAVILY_API_KEY and implement API calls" >> "$discovery_file"
+      echo "- Manual alternative: Run interactive Goose session with /sc:research" >> "$discovery_file"
+      echo "" >> "$discovery_file"
+      echo "## Next Steps" >> "$discovery_file"
+      echo "1. Implement Tavily API integration" >> "$discovery_file"
+      echo "2. Add MUD detection logic" >> "$discovery_file"
+      echo "3. Update catalog with findings" >> "$discovery_file"
+
+      echo "✓ Research placeholder created: $discovery_file"
+
+  - name: Catalog Updates
+    action: update_catalog
+    script: |
+      # Update MUD catalog with timestamp
+      catalog_file="claudedocs/research/mud-catalog.json"
+
+      # Initialize catalog if it doesn't exist
+      if [ ! -f "$catalog_file" ]; then
+        echo '{"muds": [], "last_updated": "", "count": 0}' > "$catalog_file"
+      fi
+
+      # Update timestamp
+      timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+      temp_file=$(mktemp)
+
+      # Use simple sed to update timestamp (works without jq)
+      sed "s/\"last_updated\": \"[^\"]*\"/\"last_updated\": \"$timestamp\"/" \
+        "$catalog_file" > "$temp_file"
+      mv "$temp_file" "$catalog_file"
+
+      echo "✓ Catalog updated: $catalog_file"
+
+  - name: Save Session
+    action: checkpoint
+    script: |
+      session_file=".goose/sessions/mud-discovery-$(date +%Y%m%d).log"
+      echo "Session completed at $(date)" > "$session_file"
+      echo "✓ Session saved: $session_file"
+
+outputs:
+  - claudedocs/research/discovery-{{date}}.md
+  - claudedocs/research/mud-catalog.json
+
+notifications:
+  success: "✅ Daily MUD discovery completed"
+  failure: "❌ Discovery failed: {{error}}"

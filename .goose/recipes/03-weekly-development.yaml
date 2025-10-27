@@ -1,0 +1,260 @@
+---
+name: weekly-development-cycle
+description: Weekly development sprint for MUD learning applications
+version: 1.0.1
+schedule: "0 10 * * 1"  # Every Monday at 10:00 AM
+
+metadata:
+  category: development
+  framework: superclaude
+  priority: high
+  duration_minutes: 60-90
+
+steps:
+  - name: Sprint Planning
+    action: brainstorm
+    flags:
+      - --brainstorm
+      - --task-manage
+    script: |
+      echo "📋 Starting Weekly Development Sprint"
+      week_num=$(date +%Y-W%W)
+      today=$(date +%Y-%m-%d)
+
+      # Ensure directories exist
+      mkdir -p claudedocs/plans claudedocs/architecture claudedocs/reflections test-logs
+
+      sprint_file="claudedocs/plans/sprint-$week_num.md"
+
+      echo "# Sprint Planning" > "$sprint_file"
+      echo "" >> "$sprint_file"
+      echo "**Week**: $week_num" >> "$sprint_file"
+      echo "**Date**: $today" >> "$sprint_file"
+      echo "" >> "$sprint_file"
+      echo "## Previous Week Review" >> "$sprint_file"
+      echo "- Placeholder for previous sprint review" >> "$sprint_file"
+      echo "- To implement: Parse previous week's outputs and summarize progress" >> "$sprint_file"
+      echo "" >> "$sprint_file"
+      echo "## This Week's Goals" >> "$sprint_file"
+      echo "- Goal 1: Continue MUD discovery implementation" >> "$sprint_file"
+      echo "- Goal 2: Develop connection testing utilities" >> "$sprint_file"
+      echo "- Goal 3: Build protocol documentation" >> "$sprint_file"
+      echo "- Goal 4: Create learning applications" >> "$sprint_file"
+      echo "" >> "$sprint_file"
+      echo "## Priorities" >> "$sprint_file"
+      echo "1. High: Core functionality" >> "$sprint_file"
+      echo "2. Medium: UI improvements" >> "$sprint_file"
+      echo "3. Low: Optional features" >> "$sprint_file"
+      echo "" >> "$sprint_file"
+      echo "*Note: For interactive planning, run Goose session with /sc:brainstorm*" >> "$sprint_file"
+
+      echo "✓ Sprint plan created: $sprint_file"
+
+  - name: Design Phase
+    action: architecture
+    flags:
+      - --think-hard
+      - --delegate
+    script: |
+      week_num=$(date +%Y-W%W)
+      design_file="claudedocs/architecture/design-$week_num.md"
+
+      echo "# Architecture Design" > "$design_file"
+      echo "" >> "$design_file"
+      echo "**Week**: $week_num" >> "$design_file"
+      echo "**Focus**: MUD Learning Applications" >> "$design_file"
+      echo "" >> "$design_file"
+      echo "## System Overview" >> "$design_file"
+      echo "Placeholder for architectural design" >> "$design_file"
+      echo "" >> "$design_file"
+      echo "## Components" >> "$design_file"
+      echo "1. **MUD Discovery Service**: Research and catalog MUDs" >> "$design_file"
+      echo "2. **Connection Tester**: Throttled testing with safety" >> "$design_file"
+      echo "3. **Protocol Analyzer**: Document MUD protocols" >> "$design_file"
+      echo "4. **Learning Interface**: User-facing applications" >> "$design_file"
+      echo "5. **Data Layer**: Catalog and state management" >> "$design_file"
+      echo "" >> "$design_file"
+      echo "## Design Decisions" >> "$design_file"
+      echo "- Placeholder for design rationale" >> "$design_file"
+      echo "- To implement: Run /sc:design in interactive session" >> "$design_file"
+      echo "" >> "$design_file"
+      echo "*Note: For detailed design, use Goose with --think-hard flag*" >> "$design_file"
+
+      echo "✓ Design doc created: $design_file"
+
+  - name: Implementation Phase
+    action: develop
+    flags:
+      - --delegate
+      - --loop
+      - --iterations 3
+    script: |
+      echo "🔨 Implementation Phase"
+      echo "Status: Placeholder - use interactive Goose for actual development"
+      echo "To implement:"
+      echo "  1. Run: goose session"
+      echo "  2. Use: /sc:implement with --delegate and --loop flags"
+      echo "  3. Target: apps/, packages/ directories"
+      echo "✓ Implementation phase logged"
+
+  - name: Testing Phase
+    action: validate
+    flags:
+      - --validate
+    script: |
+      week_num=$(date +%Y-W%W)
+      test_date=$(date)
+      test_log="test-logs/weekly-$week_num.log"
+
+      echo "=== Weekly Testing Report ===" > "$test_log"
+      echo "Week: $week_num" >> "$test_log"
+      echo "Date: $test_date" >> "$test_log"
+      echo "" >> "$test_log"
+      echo "Status: Placeholder for automated testing" >> "$test_log"
+      echo "" >> "$test_log"
+      echo "To implement:" >> "$test_log"
+      echo "1. Run project test suite" >> "$test_log"
+      echo "2. Measure code coverage" >> "$test_log"
+      echo "3. Check for regressions" >> "$test_log"
+      echo "4. Generate coverage reports" >> "$test_log"
+      echo "" >> "$test_log"
+      echo "Recommended:" >> "$test_log"
+      echo "  npm test -- --coverage" >> "$test_log"
+      echo "  # or" >> "$test_log"
+      echo "  pytest --cov=. --cov-report=html" >> "$test_log"
+
+      echo "✓ Test log created: $test_log"
+
+  - name: Documentation Phase
+    action: document
+    flags:
+      - --scope project
+    script: |
+      echo "📚 Documentation Phase"
+
+      # Update README if needed
+      if [ -f "README.md" ]; then
+        echo "✓ README.md exists"
+      else
+        echo "# MUD Learning Applications" > "README.md"
+        echo "" >> "README.md"
+        echo "Automated development of MUD (Multi-User Dungeon) learning applications using the SuperClaude framework." >> "README.md"
+        echo "" >> "README.md"
+        echo "## Setup" >> "README.md"
+        echo "1. Install dependencies" >> "README.md"
+        echo "2. Configure environment (.env.local)" >> "README.md"
+        echo "3. Run recipes with .goose/run-recipes.sh" >> "README.md"
+        echo "" >> "README.md"
+        echo "## Documentation" >> "README.md"
+        echo "See claudedocs/ directory for:" >> "README.md"
+        echo "- Research findings" >> "README.md"
+        echo "- Architecture decisions" >> "README.md"
+        echo "- Sprint plans" >> "README.md"
+        echo "- Reflections" >> "README.md"
+        echo "" >> "README.md"
+        echo "## Recipes" >> "README.md"
+        echo "- 00-test-harness: Environment validation" >> "README.md"
+        echo "- 01-daily-discovery: MUD research" >> "README.md"
+        echo "- 02-nightly-testing: Connection testing" >> "README.md"
+        echo "- 03-weekly-development: Development sprints" >> "README.md"
+        echo "- And more..." >> "README.md"
+        echo "" >> "README.md"
+        echo "For interactive development, use Goose with /sc:document command." >> "README.md"
+        echo "✓ README.md created"
+      fi
+
+  - name: Code Review
+    action: review
+    flags:
+      - --think
+    script: |
+      week_num=$(date +%Y-W%W)
+      today=$(date +%Y-%m-%d)
+      review_file="claudedocs/reflections/review-$week_num.md"
+
+      echo "# Code Review" > "$review_file"
+      echo "" >> "$review_file"
+      echo "**Week**: $week_num" >> "$review_file"
+      echo "**Date**: $today" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "## Review Areas" >> "$review_file"
+      echo "- Quality: Placeholder" >> "$review_file"
+      echo "- Security: Placeholder" >> "$review_file"
+      echo "- Performance: Placeholder" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "## Findings" >> "$review_file"
+      echo "To implement automated code review:" >> "$review_file"
+      echo "1. Use static analysis tools (eslint, pylint, etc.)" >> "$review_file"
+      echo "2. Run security scanners" >> "$review_file"
+      echo "3. Check performance benchmarks" >> "$review_file"
+      echo "4. Generate review report" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "For interactive review: /sc:analyze --scope project" >> "$review_file"
+
+      echo "✓ Review created: $review_file"
+
+  - name: Sprint Retrospective
+    action: reflect
+    flags:
+      - --introspect
+    script: |
+      week_num=$(date +%Y-W%W)
+      today=$(date +%Y-%m-%d)
+      retro_file="claudedocs/reflections/retrospective-$week_num.md"
+
+      echo "# Sprint Retrospective" > "$retro_file"
+      echo "" >> "$retro_file"
+      echo "**Week**: $week_num" >> "$retro_file"
+      echo "**Date**: $today" >> "$retro_file"
+      echo "" >> "$retro_file"
+      echo "## What Went Well" >> "$retro_file"
+      echo "- Placeholder for successes" >> "$retro_file"
+      echo "" >> "$retro_file"
+      echo "## What Can Improve" >> "$retro_file"
+      echo "- Placeholder for improvements" >> "$retro_file"
+      echo "" >> "$retro_file"
+      echo "## Action Items" >> "$retro_file"
+      echo "- [ ] Action item 1" >> "$retro_file"
+      echo "- [ ] Action item 2" >> "$retro_file"
+      echo "" >> "$retro_file"
+      echo "## Metrics" >> "$retro_file"
+      echo "- Commits: TBD" >> "$retro_file"
+      echo "- Tests: TBD" >> "$retro_file"
+      echo "- Coverage: TBD" >> "$retro_file"
+      echo "" >> "$retro_file"
+      echo "*For detailed reflection, use Goose with /sc:reflect command*" >> "$retro_file"
+
+      echo "✓ Retrospective created: $retro_file"
+
+  - name: Save Progress
+    action: checkpoint
+    script: |
+      mkdir -p .goose/sessions
+      session_file=".goose/sessions/development-$(date +%Y%m%d).log"
+      echo "Development sprint completed at $(date)" > "$session_file"
+      echo "✓ Session saved: $session_file"
+
+outputs:
+  - claudedocs/plans/sprint-{{week}}.md
+  - claudedocs/architecture/design-{{week}}.md
+  - test-logs/weekly-{{week}}.log
+  - claudedocs/reflections/review-{{week}}.md
+  - claudedocs/reflections/retrospective-{{week}}.md
+
+quality_gates:
+  - name: test_coverage
+    check: "Coverage >= 70%"
+    action: warn
+
+  - name: code_quality
+    check: "No critical security issues"
+    action: fail
+
+  - name: documentation_complete
+    check: "All new features documented"
+    action: warn
+
+notifications:
+  success: "✅ Weekly sprint completed successfully"
+  failure: "❌ Sprint failed: {{error}}"
+  warning: "⚠️ Sprint completed with warnings: {{warnings}}"

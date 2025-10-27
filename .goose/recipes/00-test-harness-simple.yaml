@@ -1,0 +1,19 @@
+---
+name: test-harness-simple
+description: Simplified test harness for debugging YAML issues
+version: 1.0.0
+
+steps:
+  - name: Test Step 1
+    action: test
+    script: |
+      echo "Step 1 running"
+      mkdir -p claudedocs/plans
+      echo "Done"
+
+  - name: Test Step 2
+    action: test
+    script: |
+      echo "Step 2 running"
+      mkdir -p claudedocs/research
+      echo "Done"

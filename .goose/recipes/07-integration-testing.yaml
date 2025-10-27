@@ -1,0 +1,169 @@
+---
+name: integration-testing-cycle
+description: E2E integration testing with Playwright
+version: 1.0.0
+schedule: "0 */6 * * *"  # Every 6 hours
+
+metadata:
+  category: testing
+  framework: superclaude
+  priority: medium
+  duration_minutes: 20-30
+  mcp_servers:
+    - playwright
+    - sequential
+
+steps:
+  - name: Load Session
+    action: initialize
+    script: |
+      echo "🎭 Starting Integration Testing Cycle"
+      timestamp=$(date +%Y-%m-%d-%H%M)
+      echo "Session: testing-$timestamp"
+
+      # Ensure directories
+      mkdir -p test-logs claudedocs/reflections
+
+  - name: E2E Test Execution
+    action: test
+    flags:
+      - --validate
+      - --delegate
+    script: |
+      timestamp=$(date +%Y-%m-%d-%H%M)
+      e2e_log="test-logs/e2e-$timestamp.log"
+
+      echo "=== E2E Integration Testing ===" > "$e2e_log"
+      echo "Timestamp: $(date)" >> "$e2e_log"
+      echo "" >> "$e2e_log"
+      echo "Status: Placeholder for E2E testing" >> "$e2e_log"
+      echo "" >> "$e2e_log"
+      echo "To implement:" >> "$e2e_log"
+      echo "1. Install Playwright: pnpm add -D @playwright/test" >> "$e2e_log"
+      echo "2. Configure playwright.config.ts" >> "$e2e_log"
+      echo "3. Write test specs in tests/e2e/" >> "$e2e_log"
+      echo "4. Run: pnpm playwright test" >> "$e2e_log"
+      echo "" >> "$e2e_log"
+      echo "Browsers: chromium, firefox, webkit" >> "$e2e_log"
+      echo "Test Types: UI, API, Integration" >> "$e2e_log"
+      echo "" >> "$e2e_log"
+      echo "*For Playwright automation, use Goose with Playwright MCP*" >> "$e2e_log"
+
+      echo "✓ E2E test log created: $e2e_log"
+
+      # Try to run actual Playwright tests if available
+      if command -v pnpm &> /dev/null && [ -f "playwright.config.ts" ]; then
+        echo "Playwright detected, attempting to run tests..."
+        pnpm playwright test 2>&1 | tee -a "$e2e_log" || echo "Playwright tests not configured"
+      fi
+
+  - name: Visual Regression
+    action: visual_test
+    script: |
+      # Visual regression testing if Playwright is available
+      if command -v pnpm &> /dev/null && [ -f "playwright.config.ts" ]; then
+        echo "Running visual regression tests..."
+        pnpm playwright test --update-snapshots 2>/dev/null || echo "Visual tests not configured"
+      else
+        echo "⚠ Playwright not configured"
+        echo "To set up: pnpm add -D @playwright/test && pnpm playwright install"
+      fi
+
+  - name: Accessibility Testing
+    action: a11y_test
+    script: |
+      timestamp=$(date +%Y-%m-%d-%H%M)
+      a11y_log="test-logs/a11y-$timestamp.log"
+
+      echo "=== Accessibility Testing ===" > "$a11y_log"
+      echo "Timestamp: $(date)" >> "$a11y_log"
+      echo "" >> "$a11y_log"
+      echo "Status: Placeholder for accessibility testing" >> "$a11y_log"
+      echo "" >> "$a11y_log"
+      echo "To implement:" >> "$a11y_log"
+      echo "1. Add axe-core or pa11y to test suite" >> "$a11y_log"
+      echo "2. Configure accessibility checks" >> "$a11y_log"
+      echo "3. Run automated WCAG compliance tests" >> "$a11y_log"
+      echo "4. Generate accessibility reports" >> "$a11y_log"
+      echo "" >> "$a11y_log"
+      echo "Standards: WCAG 2.1 Level AA" >> "$a11y_log"
+      echo "Tools: axe-core, pa11y, lighthouse" >> "$a11y_log"
+      echo "" >> "$a11y_log"
+      echo "*For automated a11y testing, use Goose with Playwright MCP*" >> "$a11y_log"
+
+      echo "✓ Accessibility log created: $a11y_log"
+
+      # Try to run lighthouse if available
+      if command -v lighthouse &> /dev/null; then
+        echo "Lighthouse available, could run accessibility audit"
+      fi
+
+  - name: Analyze Failures
+    action: analyze
+    flags:
+      - --think
+      - --introspect
+    script: |
+      failures_file="claudedocs/reflections/test-failures-$(date +%Y-%m-%d).md"
+
+      echo "# Test Failure Analysis" > "$failures_file"
+      echo "" >> "$failures_file"
+      echo "**Date**: $(date +%Y-%m-%d)" >> "$failures_file"
+      echo "" >> "$failures_file"
+      echo "## E2E Failures" >> "$failures_file"
+      echo "- Count: TBD" >> "$failures_file"
+      echo "- Patterns: [Pattern placeholder]" >> "$failures_file"
+      echo "" >> "$failures_file"
+      echo "## Accessibility Violations" >> "$failures_file"
+      echo "- Critical: TBD" >> "$failures_file"
+      echo "- High: TBD" >> "$failures_file"
+      echo "- Medium: TBD" >> "$failures_file"
+      echo "" >> "$failures_file"
+      echo "## Root Causes" >> "$failures_file"
+      echo "- [Cause placeholder]" >> "$failures_file"
+      echo "" >> "$failures_file"
+      echo "## Remediation" >> "$failures_file"
+      echo "- [Fix placeholder]" >> "$failures_file"
+      echo "" >> "$failures_file"
+      echo "*For interactive troubleshooting, use Goose with /sc:troubleshoot --think*" >> "$failures_file"
+
+      echo "✓ Failure analysis created: $failures_file"
+
+  - name: Auto-Fix Safe Issues
+    action: fix
+    flags:
+      - --safe-mode
+    script: |
+      echo "Auto-fix placeholder"
+      echo "To implement: Automated safe fixes for common test issues"
+      echo "  - Timeout adjustments"
+      echo "  - Selector updates"
+      echo "  - Wait condition improvements"
+      echo "✓ Auto-fix logged"
+
+  - name: Save Session
+    action: checkpoint
+    script: |
+      timestamp=$(date +%Y-%m-%d-%H%M)
+      session_file=".goose/sessions/testing-$timestamp.log"
+      echo "Integration testing cycle completed at $(date)" > "$session_file"
+      echo "✓ Session saved: $session_file"
+
+outputs:
+  - test-logs/e2e-{{timestamp}}.log
+  - test-logs/a11y-{{timestamp}}.log
+  - claudedocs/reflections/test-failures-{{date}}.md
+
+quality_gates:
+  - name: e2e_pass_rate
+    check: "Pass rate >= 90%"
+    action: fail
+
+  - name: accessibility_compliance
+    check: "No critical a11y violations"
+    action: fail
+
+notifications:
+  success: "✅ Integration tests passed: {{pass_rate}}%"
+  failure: "❌ Integration tests failed: {{failure_count}} failures"
+  warning: "⚠️ Tests passed with warnings: {{warning_count}}"

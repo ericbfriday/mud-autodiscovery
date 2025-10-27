@@ -1,0 +1,124 @@
+---
+name: nightly-connection-testing
+description: Throttled connection testing of discovered MUDs
+version: 1.0.0
+schedule: "0 2 * * *"  # Nightly at 2:00 AM (low-traffic time)
+
+metadata:
+  category: testing
+  framework: superclaude
+  priority: medium
+  duration_minutes: 30-45
+  safety:
+    throttle_enabled: true
+    rate_limit: "1 connection per 30 seconds"
+    max_concurrent: 3
+
+steps:
+  - name: Load MUD Catalog
+    action: read_catalog
+    script: |
+      echo "📊 Loading MUD catalog for testing"
+      echo "Session: testing-session-$(date +%Y%m%d)"
+
+      # Ensure directories exist
+      mkdir -p test-logs claudedocs/architecture
+
+      catalog_file="claudedocs/research/mud-catalog.json"
+      if [ -f "$catalog_file" ]; then
+        echo "✓ Catalog loaded"
+      else
+        echo "⚠ Catalog not found, will create placeholder"
+        mkdir -p claudedocs/research
+        echo '{"muds": [], "last_updated": "", "count": 0}' > "$catalog_file"
+      fi
+
+  - name: Throttled Connection Tests
+    action: test_connections
+    flags:
+      - --safe-mode
+      - --delegate
+      - --validate
+    script: |
+      # NOTE: Placeholder for throttled connection testing
+      # In production, implement actual MUD connection logic with telnet/socket testing
+
+      log_file="test-logs/nightly-$(date +%Y-%m-%d).log"
+
+      echo "=== Nightly Connection Testing ===" > "$log_file"
+      echo "Date: $(date)" >> "$log_file"
+      echo "Throttle: 30 seconds between connections" >> "$log_file"
+      echo "Max concurrent: 3" >> "$log_file"
+      echo "" >> "$log_file"
+      echo "Status: Placeholder - implement actual connection tests" >> "$log_file"
+      echo "" >> "$log_file"
+      echo "To implement:" >> "$log_file"
+      echo "1. Read MUDs from catalog" >> "$log_file"
+      echo "2. For each MUD, attempt telnet connection" >> "$log_file"
+      echo "3. Wait 30 seconds between attempts" >> "$log_file"
+      echo "4. Record success/failure" >> "$log_file"
+      echo "5. Update catalog with results" >> "$log_file"
+
+      echo "✓ Test log created: $log_file"
+
+  - name: Analyze Results
+    action: analyze_failures
+    flags:
+      - --think
+      - --introspect
+    script: |
+      # Analyze test results (placeholder)
+      log_file="test-logs/nightly-$(date +%Y-%m-%d).log"
+      analysis_file="claudedocs/architecture/test-analysis-$(date +%Y-%m-%d).md"
+
+      echo "# Test Analysis Report" > "$analysis_file"
+      echo "**Date**: $(date +%Y-%m-%d)" >> "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "## Summary" >> "$analysis_file"
+      echo "- Status: Placeholder analysis" >> "$analysis_file"
+      echo "- Input: $log_file" >> "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "## Findings" >> "$analysis_file"
+      echo "Implement automated analysis of connection test results" >> "$analysis_file"
+
+      echo "✓ Analysis created: $analysis_file"
+
+  - name: Update MUD Status
+    action: update_catalog
+    script: |
+      # Update catalog timestamp
+      catalog_file="claudedocs/research/mud-catalog.json"
+      timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+      temp_file=$(mktemp)
+
+      sed "s/\"last_updated\": \"[^\"]*\"/\"last_updated\": \"$timestamp\"/" \
+        "$catalog_file" > "$temp_file"
+      mv "$temp_file" "$catalog_file"
+
+      echo "✓ Catalog updated: $catalog_file"
+
+  - name: Save Session
+    action: checkpoint
+    script: |
+      session_file=".goose/sessions/testing-$(date +%Y%m%d).log"
+      echo "Testing session completed at $(date)" > "$session_file"
+      echo "✓ Session saved: $session_file"
+
+outputs:
+  - test-logs/nightly-{{date}}.log
+  - claudedocs/architecture/test-analysis-{{date}}.md
+  - claudedocs/research/mud-catalog.json
+
+quality_gates:
+  - name: throttle_verification
+    check: "Verify 30-second delays between connections"
+    action: fail_if_violated
+
+  - name: max_concurrent
+    check: "No more than 3 concurrent connections"
+    action: fail_if_violated
+
+notifications:
+  success: "✅ Nightly testing complete: {{tested_count}} MUDs tested"
+  failure: "❌ Testing failed: {{error}}"
+  warning: "⚠️ {{failed_count}} MUDs failed connection tests"

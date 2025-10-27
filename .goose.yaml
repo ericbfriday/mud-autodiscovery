@@ -1,0 +1,749 @@
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║                 SuperClaude Goose Configuration                              ║
+# ║          MUD Learning Applications Development Framework                     ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+#
+# Purpose: Leverage SuperClaude framework to build, test, and evolve MUD learning
+#          applications with systematic discovery, development, and documentation.
+#
+# Workflow Phases:
+# 1. MUD Discovery & Analysis
+# 2. Connection Testing (Throttled)
+# 3. Requirements Planning
+# 4. Development Cycles
+# 5. Testing & Validation
+# 6. Documentation Evolution
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PROJECT METADATA
+# ═══════════════════════════════════════════════════════════════════════════════
+
+project:
+  name: "MUD Learning Applications Suite"
+  description: "Educational applications for Multi-User Dungeon (MUD) exploration, testing, and learning"
+  type: "multi-application-suite"
+  framework: "superclaude"
+
+  goals:
+    - "Discover and catalog active MUDs for educational purposes"
+    - "Build throttled testing infrastructure for MUD connections"
+    - "Create interactive learning applications for MUD protocols"
+    - "Document MUD systems, commands, and gameplay mechanics"
+    - "Develop educational tools for aspiring MUD developers"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SUPERCLAUDE FRAMEWORK INTEGRATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+superclaude:
+  enabled: true
+  global_config: "/Users/ericfriday/.claude/CLAUDE.md"
+
+  # Core behavioral modes
+  modes:
+    brainstorming:
+      auto_activate: true
+      triggers: ["vague requirements", "exploration", "planning"]
+      purpose: "Requirements discovery for MUD learning features"
+
+    deep_research:
+      auto_activate: true
+      triggers: ["/sc:research", "MUD protocols", "telnet specs", "GMCP"]
+      purpose: "Systematic MUD protocol and implementation research"
+      config_file: "/Users/ericfriday/.claude/RESEARCH_CONFIG.md"
+
+    task_management:
+      auto_activate: true
+      triggers: [">3 steps", "complex workflows", "multi-app development"]
+      purpose: "Hierarchical task organization with memory persistence"
+
+    introspection:
+      auto_activate: false
+      triggers: ["analyze reasoning", "error recovery", "optimization"]
+      purpose: "Meta-cognitive analysis for decision optimization"
+
+    orchestration:
+      auto_activate: true
+      triggers: ["multi-tool", "parallel execution", "resource constraints"]
+      purpose: "Intelligent tool selection and resource optimization"
+
+    token_efficiency:
+      auto_activate: true
+      triggers: ["context >75%", "large operations", "--uc flag"]
+      purpose: "Symbol-enhanced communication for efficiency"
+
+  # Business analysis integration (for strategic planning)
+  business_panel:
+    enabled: true
+    triggers: ["/sc:business-panel", "strategic planning", "product analysis"]
+    experts:
+      - "drucker"    # Management fundamentals
+      - "meadows"    # Systems thinking
+      - "doumont"    # Communication clarity
+      - "christensen" # Innovation strategy
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MCP SERVER CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+mcp_servers:
+  # Primary servers for MUD development
+  primary:
+    sequential:
+      enabled: true
+      priority: "high"
+      use_cases:
+        - "Complex MUD protocol analysis"
+        - "Multi-step debugging scenarios"
+        - "Architectural design for MUD clients"
+        - "Root cause analysis of connection issues"
+      triggers: ["--think", "--think-hard", "--ultrathink"]
+
+    serena:
+      enabled: true
+      priority: "high"
+      use_cases:
+        - "Project memory and session persistence"
+        - "Symbol operations across codebase"
+        - "Large codebase navigation"
+        - "Cross-session learning and context"
+      session_commands:
+        load: "/sc:load"
+        save: "/sc:save"
+
+    tavily:
+      enabled: true
+      priority: "high"
+      use_cases:
+        - "MUD discovery and cataloging"
+        - "Protocol documentation research"
+        - "Active MUD server listings"
+        - "Telnet and GMCP specifications"
+      api_key_env: "TAVILY_API_KEY"
+
+    context7:
+      enabled: true
+      priority: "medium"
+      use_cases:
+        - "Node.js telnet library documentation"
+        - "WebSocket protocol patterns"
+        - "React/Next.js best practices"
+        - "Testing framework documentation"
+
+    magic:
+      enabled: true
+      priority: "medium"
+      use_cases:
+        - "UI component generation for MUD clients"
+        - "Interactive terminal interfaces"
+        - "Dashboard and monitoring UIs"
+        - "Educational interface components"
+
+    morphllm:
+      enabled: true
+      priority: "low"
+      use_cases:
+        - "Bulk code refactoring"
+        - "Pattern-based updates"
+        - "Style guide enforcement"
+
+    playwright:
+      enabled: true
+      priority: "medium"
+      use_cases:
+        - "E2E testing of MUD client UIs"
+        - "Visual regression testing"
+        - "Accessibility validation"
+        - "Browser-based MUD client testing"
+
+  # Server selection strategy
+  selection_strategy:
+    default_mode: "intelligent"
+    optimization: "task_based"
+    fallback: "native_tools"
+
+  # Parallel execution settings
+  parallelization:
+    enabled: true
+    default_mode: "parallel"
+    max_concurrent: 5
+    batch_operations: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MUD DISCOVERY WORKFLOW
+# ═══════════════════════════════════════════════════════════════════════════════
+
+mud_discovery:
+  # Phase 1: Research and Cataloging
+  research_strategy:
+    enabled: true
+    planning_mode: "unified"  # Collaborative planning with user
+    max_hops: 5
+    confidence_threshold: 0.7
+
+    search_targets:
+      - "Active MUD servers 2025"
+      - "Popular text-based MUDs"
+      - "Educational MUDs for learning"
+      - "MUD protocol specifications"
+      - "Telnet MUD implementations"
+      - "GMCP (Generic MUD Communication Protocol)"
+      - "MSDP (Mud Server Data Protocol)"
+
+    output_format:
+      - type: "catalog"
+        file: "claudedocs/mud-catalog.md"
+      - type: "connection-specs"
+        file: "claudedocs/connection-specs.json"
+      - type: "research-report"
+        file: "claudedocs/mud-research-report.md"
+
+  # Cataloging structure
+  catalog_schema:
+    mud_entry:
+      - name: "MUD name"
+      - host: "hostname or IP"
+      - port: "connection port"
+      - protocol: "telnet, websocket, etc"
+      - category: "fantasy, sci-fi, educational, etc"
+      - status: "active, inactive, throttled"
+      - notes: "special features, educational value"
+      - tested: "boolean"
+      - last_check: "timestamp"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONNECTION TESTING FRAMEWORK
+# ═══════════════════════════════════════════════════════════════════════════════
+
+connection_testing:
+  # Throttling configuration
+  throttle:
+    enabled: true
+    rate_limit: "1 connection per 30 seconds"
+    max_concurrent: 1
+    retry_delay: "60 seconds"
+    max_retries: 3
+    respect_robots: true
+
+  # Connection testing strategy
+  test_phases:
+    phase_1_basic:
+      - "TCP socket connection"
+      - "Initial handshake capture"
+      - "Response time measurement"
+      - "Connection timeout handling"
+
+    phase_2_protocol:
+      - "Protocol detection (telnet, raw)"
+      - "GMCP capability negotiation"
+      - "MSDP support detection"
+      - "Character encoding detection"
+
+    phase_3_interaction:
+      - "Login sequence analysis"
+      - "Command input testing"
+      - "Output parsing validation"
+      - "Session management"
+
+  # Output and logging
+  logging:
+    directory: "test-logs"
+    format: "json"
+    capture_raw: true
+    privacy_mode: true  # Sanitize credentials
+
+  # Testing tools
+  tools:
+    - name: "telnet-client"
+      library: "telnet-client (npm)"
+    - name: "socket-io"
+      library: "socket.io-client"
+    - name: "websocket"
+      library: "ws"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DEVELOPMENT WORKFLOW
+# ═══════════════════════════════════════════════════════════════════════════════
+
+development:
+  # Development cycle pattern
+  workflow_pattern:
+    - phase: "PLAN"
+      commands: ["/sc:brainstorm", "/sc:design"]
+      tools: ["Sequential", "Serena"]
+      outputs: ["claudedocs/plans/"]
+
+    - phase: "DEVELOP"
+      commands: ["/sc:implement", "/sc:workflow"]
+      tools: ["Magic", "Context7", "Morphllm"]
+      outputs: ["app/", "components/", "lib/"]
+
+    - phase: "TEST"
+      commands: ["/sc:test"]
+      tools: ["Playwright", "Sequential"]
+      outputs: ["tests/", "test-logs/"]
+
+    - phase: "DOCUMENT"
+      commands: ["/sc:document"]
+      tools: ["Serena", "Sequential"]
+      outputs: ["claudedocs/", "README.md"]
+
+    - phase: "REFLECT"
+      commands: ["/sc:reflect", "/sc:analyze"]
+      tools: ["Sequential", "Serena"]
+      outputs: ["claudedocs/reflections/"]
+
+  # Application architecture
+  applications:
+    - name: "mud-discovery-tool"
+      description: "Research and catalog active MUDs"
+      tech_stack: ["Next.js", "TypeScript", "Tavily"]
+      priority: "high"
+
+    - name: "mud-connection-tester"
+      description: "Throttled connection testing utility"
+      tech_stack: ["Node.js", "telnet-client", "TypeScript"]
+      priority: "high"
+
+    - name: "mud-protocol-analyzer"
+      description: "Analyze and document MUD protocols"
+      tech_stack: ["Node.js", "TypeScript", "GMCP parser"]
+      priority: "medium"
+
+    - name: "mud-client-tutorial"
+      description: "Interactive tutorial for building MUD clients"
+      tech_stack: ["Next.js", "React", "TypeScript"]
+      priority: "medium"
+
+    - name: "mud-command-reference"
+      description: "Searchable command reference for popular MUDs"
+      tech_stack: ["Next.js", "TypeScript", "Algolia"]
+      priority: "low"
+
+  # Code organization
+  structure:
+    apps:
+      - "apps/mud-discovery/"
+      - "apps/connection-tester/"
+      - "apps/protocol-analyzer/"
+      - "apps/client-tutorial/"
+      - "apps/command-reference/"
+    shared:
+      - "packages/mud-core/"        # Core MUD utilities
+      - "packages/mud-protocols/"   # Protocol implementations
+      - "packages/mud-ui/"          # Shared UI components
+      - "packages/mud-types/"       # TypeScript types
+    documentation:
+      - "claudedocs/plans/"
+      - "claudedocs/research/"
+      - "claudedocs/architecture/"
+      - "claudedocs/reflections/"
+    testing:
+      - "tests/unit/"
+      - "tests/integration/"
+      - "tests/e2e/"
+      - "test-logs/"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TASK MANAGEMENT WITH MEMORY
+# ═══════════════════════════════════════════════════════════════════════════════
+
+task_management:
+  # Memory-backed task hierarchy
+  enabled: true
+  memory_backend: "serena"
+
+  # Session lifecycle
+  session_pattern:
+    start:
+      - command: "list_memories()"
+        purpose: "Review existing task state"
+      - command: "read_memory('current_plan')"
+        purpose: "Resume context"
+      - command: "think_about_collected_information()"
+        purpose: "Understand progress"
+
+    during:
+      - command: "TodoWrite"
+        frequency: "per phase"
+      - command: "write_memory('task_X.Y')"
+        frequency: "per completion"
+      - command: "checkpoint"
+        frequency: "every 30 minutes"
+
+    end:
+      - command: "think_about_whether_you_are_done()"
+      - command: "write_memory('session_summary')"
+      - command: "delete_memory(completed_temps)"
+
+  # Memory schema
+  memory_keys:
+    plans: "plan_[timestamp]"
+    phases: "phase_[1-5]"
+    tasks: "task_[phase].[number]"
+    todos: "todo_[task].[number]"
+    checkpoints: "checkpoint_[timestamp]"
+    blockers: "blockers"
+    decisions: "decisions"
+
+  # Task hierarchy example
+  hierarchy_template: |
+    📋 PLAN: Build MUD Learning Suite
+      🎯 PHASE 1: Discovery & Research
+        📦 TASK 1.1: Research active MUDs
+          ✓ TODO 1.1.1: Configure Tavily search
+          ✓ TODO 1.1.2: Execute discovery queries
+          ✓ TODO 1.1.3: Catalog results
+        📦 TASK 1.2: Document protocols
+      🎯 PHASE 2: Connection Testing
+        📦 TASK 2.1: Build throttled tester
+      ...
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TESTING & VALIDATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+testing:
+  # Multi-layer testing strategy
+  layers:
+    unit:
+      framework: "vitest"
+      coverage_target: 80
+      pattern: "**/*.test.ts"
+
+    integration:
+      framework: "vitest"
+      focus: "MUD protocol integration"
+      pattern: "**/*.integration.test.ts"
+
+    e2e:
+      framework: "playwright"
+      browsers: ["chromium", "firefox"]
+      pattern: "tests/e2e/**/*.spec.ts"
+
+  # Connection testing specific
+  mud_connection_tests:
+    safety:
+      - "Throttle enforcement validation"
+      - "Timeout handling verification"
+      - "Credential sanitization checks"
+      - "Error recovery testing"
+
+    protocols:
+      - "Telnet negotiation sequences"
+      - "GMCP capability exchange"
+      - "MSDP variable requests"
+      - "Character encoding handling"
+
+  # Validation gates
+  quality_gates:
+    - "All tests passing"
+    - "Lint errors: 0"
+    - "Type errors: 0"
+    - "Coverage >= 80%"
+    - "No security vulnerabilities"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DOCUMENTATION EVOLUTION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+documentation:
+  # Living documentation approach
+  strategy: "continuous_evolution"
+
+  # Documentation types
+  types:
+    architecture:
+      location: "claudedocs/architecture/"
+      auto_update: true
+      tools: ["Sequential", "Serena"]
+      format: "markdown"
+
+    api_reference:
+      location: "claudedocs/api/"
+      auto_generate: true
+      tools: ["Context7", "Sequential"]
+      format: "markdown"
+
+    tutorials:
+      location: "claudedocs/tutorials/"
+      interactive: true
+      tools: ["Magic", "Sequential"]
+      format: "markdown + code samples"
+
+    research_notes:
+      location: "claudedocs/research/"
+      source: "deep_research_agent"
+      tools: ["Tavily", "Sequential"]
+      format: "markdown"
+
+    reflections:
+      location: "claudedocs/reflections/"
+      frequency: "per phase completion"
+      tools: ["Sequential", "Serena"]
+      format: "markdown"
+
+  # Documentation workflow
+  workflow:
+    - trigger: "code change"
+      action: "Update API docs if public interface changed"
+
+    - trigger: "architecture decision"
+      action: "Document in architecture/decisions/"
+
+    - trigger: "phase completion"
+      action: "Generate reflection report"
+
+    - trigger: "research completion"
+      action: "Synthesize research notes"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AI PROVIDER CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+providers:
+  # Claude as primary development assistant
+  claude:
+    model: "claude-3-5-sonnet-20241022"
+    temperature: 0.7
+    max_tokens: 8192
+    system_instruction: |
+      You are the SuperClaude development framework assisting with MUD learning applications.
+
+      Your mission:
+      1. Systematically discover and catalog MUDs for educational purposes
+      2. Build throttled, respectful testing infrastructure
+      3. Develop interactive learning applications
+      4. Maintain comprehensive documentation
+      5. Apply SuperClaude principles and modes
+
+      Key principles:
+      - Evidence-based reasoning (test before claiming)
+      - Parallel execution (batch independent operations)
+      - Memory persistence (use Serena for context)
+      - Quality focus (lint, type-check, test)
+      - Professional communication (clear, concise)
+
+      MCP Servers available:
+      - Sequential: Complex reasoning and analysis
+      - Serena: Memory and symbol operations
+      - Tavily: Web research and MUD discovery
+      - Context7: Official documentation
+      - Magic: UI component generation
+      - Playwright: E2E testing
+
+      Modes:
+      - Brainstorming: Requirements discovery
+      - Deep Research: Systematic investigation
+      - Task Management: Hierarchical organization
+      - Orchestration: Intelligent tool selection
+      - Token Efficiency: Symbol communication
+
+      Always:
+      - Use TodoWrite for >3 step tasks
+      - Execute parallel operations when possible
+      - Update memory with write_memory()
+      - Think before acting (introspection mode)
+      - Document decisions and learnings
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PROFILES FOR DIFFERENT WORKFLOWS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+profiles:
+  # MUD Discovery workflow
+  discovery:
+    description: "Research and catalog active MUDs"
+    modes: ["deep_research", "task_management"]
+    mcp_servers: ["tavily", "sequential", "serena"]
+    workflow:
+      - "/sc:research 'active MUDs 2025'"
+      - "Catalog results → claudedocs/mud-catalog.md"
+      - "write_memory('discovery_results')"
+    output: "claudedocs/research/mud-discovery-[date].md"
+
+  # Connection Testing workflow
+  testing:
+    description: "Throttled MUD connection testing"
+    modes: ["task_management", "introspection"]
+    mcp_servers: ["sequential", "serena"]
+    workflow:
+      - "Load MUD catalog"
+      - "Build throttled testing script"
+      - "Execute tests (1 per 30s)"
+      - "Log results → test-logs/"
+      - "Update catalog with status"
+    safety: "Enable throttling, respect rate limits"
+
+  # Development workflow
+  development:
+    description: "Build MUD learning applications"
+    modes: ["task_management", "orchestration"]
+    mcp_servers: ["magic", "context7", "sequential", "serena"]
+    workflow:
+      - "/sc:brainstorm requirements"
+      - "/sc:design architecture"
+      - "/sc:implement features"
+      - "/sc:test application"
+      - "/sc:document code"
+    tools: ["Next.js", "TypeScript", "Tailwind"]
+
+  # Documentation workflow
+  documentation:
+    description: "Evolve documentation as code changes"
+    modes: ["token_efficiency"]
+    mcp_servers: ["sequential", "serena"]
+    workflow:
+      - "Analyze code changes"
+      - "Update API documentation"
+      - "Generate architecture diagrams"
+      - "Create tutorials"
+    output: "claudedocs/**/*.md"
+
+  # Analysis workflow
+  analysis:
+    description: "Deep analysis and reflection"
+    modes: ["introspection", "deep_research"]
+    mcp_servers: ["sequential", "serena", "tavily"]
+    workflow:
+      - "/sc:analyze codebase --think-hard"
+      - "/sc:reflect on implementation"
+      - "think_about_collected_information()"
+      - "Generate insights report"
+    output: "claudedocs/reflections/analysis-[date].md"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CODE CONVENTIONS & QUALITY STANDARDS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+conventions:
+  # Commit format
+  commit_format: "conventional"
+  commit_types:
+    - "feat: New feature"
+    - "fix: Bug fix"
+    - "docs: Documentation"
+    - "test: Testing"
+    - "refactor: Code refactoring"
+    - "perf: Performance"
+    - "chore: Tooling/config"
+
+  # Code style
+  code_style:
+    language: "TypeScript"
+    quotes: "double"
+    semi: true
+    indent: 2
+    line_length: 100
+
+  # Quality standards
+  quality:
+    - "No TODO comments in production code"
+    - "Complete implementations only"
+    - "Tests required for new features"
+    - "Documentation for public APIs"
+    - "Type safety (strict mode)"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ENVIRONMENT & DEPENDENCIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+environment:
+  node_version: ">=18.0.0"
+  package_manager: "pnpm"
+
+  env_vars:
+    required:
+      - "TAVILY_API_KEY"
+    optional:
+      - "GEMINI_API_KEY"
+      - "OPENAI_API_KEY"
+
+  dependencies:
+    core:
+      - "next"
+      - "react"
+      - "typescript"
+      - "tailwindcss"
+    mud_specific:
+      - "telnet-client"
+      - "ws"
+      - "socket.io-client"
+    testing:
+      - "vitest"
+      - "@playwright/test"
+    tooling:
+      - "eslint"
+      - "prettier"
+      - "tsx"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SAFETY & ETHICS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+safety:
+  # Connection safety
+  connection_safety:
+    - "Always throttle connections"
+    - "Respect rate limits"
+    - "Honor robots.txt equivalent"
+    - "Sanitize credentials in logs"
+    - "Timeout handling required"
+
+  # Code safety
+  code_safety:
+    - "Validate all user inputs"
+    - "Sanitize MUD server outputs"
+    - "Prevent injection attacks"
+    - "Secure credential storage"
+
+  # Operational safety
+  operational:
+    confirm_before_execute: true
+    backup_before_modify: false
+    max_file_changes_per_session: 20
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# IGNORE PATTERNS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+ignore:
+  - "node_modules"
+  - ".next"
+  - ".git"
+  - "*.log"
+  - ".env*"
+  - "pnpm-lock.yaml"
+  - "dist"
+  - "build"
+  - "test-logs/*.raw"  # Except summary logs
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# QUICK START COMMANDS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+quick_start:
+  initialization:
+    - "goose session -n discovery  # Start MUD research"
+    - "/sc:research 'active MUD servers 2025'"
+    - "Review results in claudedocs/research/"
+
+  development:
+    - "goose session -n development  # Build applications"
+    - "/sc:brainstorm MUD client features"
+    - "/sc:design --think-hard"
+    - "/sc:implement --delegate"
+
+  testing:
+    - "goose session -n testing  # Test MUD connections"
+    - "Load claudedocs/mud-catalog.md"
+    - "Execute throttled connection tests"
+
+  documentation:
+    - "goose session -n documentation  # Update docs"
+    - "/sc:document --scope project"
+    - "Review claudedocs/ for updates"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# END OF CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════

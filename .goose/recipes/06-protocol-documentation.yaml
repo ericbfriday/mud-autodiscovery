@@ -1,0 +1,200 @@
+---
+name: protocol-documentation-update
+description: Automated MUD protocol documentation from test results
+version: 1.0.0
+schedule: "0 6 * * 3"  # Every Wednesday at 6:00 AM
+
+metadata:
+  category: documentation
+  framework: superclaude
+  priority: medium
+  duration_minutes: 30-45
+
+steps:
+  - name: Load Session
+    action: initialize
+    script: |
+      echo "📚 Starting Protocol Documentation Update"
+      echo "Session: protocol-$(date +%Y%m%d)"
+
+      # Ensure directories
+      mkdir -p claudedocs/{architecture,reference,reflections}
+      mkdir -p packages/mud-protocols/examples
+
+  - name: Analyze Test Logs
+    action: analyze
+    flags:
+      - --think
+      - --delegate
+    script: |
+      analysis_file="claudedocs/architecture/protocol-analysis.md"
+
+      echo "# Protocol Analysis from Test Logs" > "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "**Date**: $(date +%Y-%m-%d)" >> "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "## Test Log Analysis" >> "$analysis_file"
+      echo "- Input: test-logs/*.log" >> "$analysis_file"
+      echo "- Status: Placeholder analysis" >> "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "## Protocol Patterns Detected" >> "$analysis_file"
+      echo "- [Pattern placeholder]" >> "$analysis_file"
+      echo "- [Pattern placeholder]" >> "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "## Recommendations" >> "$analysis_file"
+      echo "- [Recommendation placeholder]" >> "$analysis_file"
+      echo "" >> "$analysis_file"
+      echo "*To implement: Parse test logs for protocol information*" >> "$analysis_file"
+      echo "*For interactive analysis, use Goose with /sc:analyze --think*" >> "$analysis_file"
+
+      echo "✓ Protocol analysis created: $analysis_file"
+
+  - name: Update Protocol Docs
+    action: document
+    flags:
+      - --scope module
+    script: |
+      # Create or update protocol documentation
+      protocol_readme="packages/mud-protocols/README.md"
+
+      if [ ! -f "$protocol_readme" ]; then
+        echo "# MUD Protocols" > "$protocol_readme"
+        echo "" >> "$protocol_readme"
+        echo "Documentation for MUD (Multi-User Dungeon) protocol implementations." >> "$protocol_readme"
+        echo "" >> "$protocol_readme"
+        echo "## Supported Protocols" >> "$protocol_readme"
+        echo "- Telnet" >> "$protocol_readme"
+        echo "- GMCP (Generic MUD Communication Protocol)" >> "$protocol_readme"
+        echo "- MSDP (Mud Server Data Protocol)" >> "$protocol_readme"
+        echo "- MXP (MUD eXtension Protocol)" >> "$protocol_readme"
+        echo "" >> "$protocol_readme"
+        echo "## Usage" >> "$protocol_readme"
+        echo "[Usage examples placeholder]" >> "$protocol_readme"
+        echo "" >> "$protocol_readme"
+        echo "## API Reference" >> "$protocol_readme"
+        echo "[API documentation placeholder]" >> "$protocol_readme"
+        echo "" >> "$protocol_readme"
+        echo "## Examples" >> "$protocol_readme"
+        echo "See examples/ directory for implementation examples." >> "$protocol_readme"
+        echo "" >> "$protocol_readme"
+        echo "*Auto-generated documentation - update via /sc:document*" >> "$protocol_readme"
+        echo "✓ Protocol README created: $protocol_readme"
+      else
+        echo "✓ Protocol README exists"
+      fi
+
+  - name: Generate Protocol Reference
+    action: generate
+    script: |
+      reference_file="claudedocs/reference/protocol-guide-$(date +%Y-%m-%d).md"
+
+      echo "# MUD Protocol Reference Guide" > "$reference_file"
+      echo "" >> "$reference_file"
+      echo "**Generated**: $(date +%Y-%m-%d)" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## Overview" >> "$reference_file"
+      echo "Comprehensive reference for MUD protocol implementations." >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## Telnet Protocol" >> "$reference_file"
+      echo "- **Description**: Basic MUD connection protocol" >> "$reference_file"
+      echo "- **Port**: 23 (default)" >> "$reference_file"
+      echo "- **Status**: Supported" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## GMCP (Generic MUD Communication Protocol)" >> "$reference_file"
+      echo "- **Description**: JSON-based out-of-band communication" >> "$reference_file"
+      echo "- **Implementation**: [Placeholder]" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## MSDP (Mud Server Data Protocol)" >> "$reference_file"
+      echo "- **Description**: Variable exchange protocol" >> "$reference_file"
+      echo "- **Implementation**: [Placeholder]" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## MXP (MUD eXtension Protocol)" >> "$reference_file"
+      echo "- **Description**: Extended markup protocol" >> "$reference_file"
+      echo "- **Implementation**: [Placeholder]" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## Implementation Details" >> "$reference_file"
+      echo "[Implementation placeholder]" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "## Testing" >> "$reference_file"
+      echo "[Testing instructions placeholder]" >> "$reference_file"
+      echo "" >> "$reference_file"
+      echo "*Generated from test results and protocol analysis*" >> "$reference_file"
+
+      echo "✓ Protocol reference created: $reference_file"
+
+  - name: Create Examples
+    action: examples
+    flags:
+      - --delegate
+    script: |
+      # Create basic protocol examples
+      examples_dir="packages/mud-protocols/examples"
+
+      # Telnet example
+      echo "# Telnet Protocol Example" > "$examples_dir/telnet-example.md"
+      echo "" >> "$examples_dir/telnet-example.md"
+      echo "## Basic Connection" >> "$examples_dir/telnet-example.md"
+      echo '```javascript' >> "$examples_dir/telnet-example.md"
+      echo "// Placeholder for telnet connection example" >> "$examples_dir/telnet-example.md"
+      echo "// To implement: Add real code examples" >> "$examples_dir/telnet-example.md"
+      echo '```' >> "$examples_dir/telnet-example.md"
+      echo "" >> "$examples_dir/telnet-example.md"
+      echo "## Implementation" >> "$examples_dir/telnet-example.md"
+      echo "[Implementation details placeholder]" >> "$examples_dir/telnet-example.md"
+
+      # GMCP example
+      echo "# GMCP Protocol Example" > "$examples_dir/gmcp-example.md"
+      echo "" >> "$examples_dir/gmcp-example.md"
+      echo "## Negotiation" >> "$examples_dir/gmcp-example.md"
+      echo '```javascript' >> "$examples_dir/gmcp-example.md"
+      echo "// Placeholder for GMCP negotiation example" >> "$examples_dir/gmcp-example.md"
+      echo '```' >> "$examples_dir/gmcp-example.md"
+      echo "" >> "$examples_dir/gmcp-example.md"
+      echo "## Message Handling" >> "$examples_dir/gmcp-example.md"
+      echo '```javascript' >> "$examples_dir/gmcp-example.md"
+      echo "// Placeholder for message handling example" >> "$examples_dir/gmcp-example.md"
+      echo '```' >> "$examples_dir/gmcp-example.md"
+
+      echo "✓ Protocol examples created in $examples_dir"
+
+  - name: Validate Documentation
+    action: validate
+    script: |
+      validation_file="claudedocs/reflections/doc-validation.md"
+
+      echo "# Documentation Validation" > "$validation_file"
+      echo "" >> "$validation_file"
+      echo "**Date**: $(date +%Y-%m-%d)" >> "$validation_file"
+      echo "" >> "$validation_file"
+      echo "## Completeness Check" >> "$validation_file"
+      echo "- Telnet: [Status placeholder]" >> "$validation_file"
+      echo "- GMCP: [Status placeholder]" >> "$validation_file"
+      echo "- MSDP: [Status placeholder]" >> "$validation_file"
+      echo "- MXP: [Status placeholder]" >> "$validation_file"
+      echo "" >> "$validation_file"
+      echo "## Clarity Assessment" >> "$validation_file"
+      echo "- [Assessment placeholder]" >> "$validation_file"
+      echo "" >> "$validation_file"
+      echo "## Improvements Needed" >> "$validation_file"
+      echo "- [Improvement placeholder]" >> "$validation_file"
+      echo "" >> "$validation_file"
+      echo "*For detailed validation, use Goose with /sc:analyze --focus completeness,clarity*" >> "$validation_file"
+
+      echo "✓ Documentation validation created: $validation_file"
+
+  - name: Save Session
+    action: checkpoint
+    script: |
+      session_file=".goose/sessions/protocol-$(date +%Y%m%d).log"
+      echo "Protocol documentation update completed at $(date)" > "$session_file"
+      echo "✓ Session saved: $session_file"
+
+outputs:
+  - claudedocs/architecture/protocol-analysis.md
+  - claudedocs/reference/protocol-guide-{{date}}.md
+  - packages/mud-protocols/README.md
+  - packages/mud-protocols/examples/*
+
+notifications:
+  success: "✅ Protocol documentation updated"
+  failure: "❌ Documentation update failed: {{error}}"

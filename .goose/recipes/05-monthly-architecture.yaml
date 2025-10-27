@@ -1,0 +1,285 @@
+---
+name: monthly-architecture-review
+description: Deep architectural analysis and technical debt review
+version: 1.0.0
+schedule: "0 9 1 * *"  # First day of month at 9:00 AM
+
+metadata:
+  category: architecture
+  framework: superclaude
+  priority: high
+  duration_minutes: 90-120
+
+steps:
+  - name: Load Session
+    action: initialize
+    script: |
+      echo "🏗️ Starting Monthly Architecture Review"
+      month=$(date +%Y-%m)
+      echo "Session: architecture-$month"
+
+      # Ensure directories
+      mkdir -p claudedocs/{architecture,plans,reflections}
+
+  - name: Deep Architecture Analysis
+    action: analyze
+    flags:
+      - --ultrathink
+      - --all-mcp
+    script: |
+      month=$(date +%Y-%m)
+      review_file="claudedocs/architecture/monthly-review-$month.md"
+
+      echo "# Monthly Architecture Review" > "$review_file"
+      echo "" >> "$review_file"
+      echo "**Month**: $(date +%Y-%m)" >> "$review_file"
+      echo "**Date**: $(date +%Y-%m-%d)" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "## System Overview" >> "$review_file"
+      echo "- Current architecture: [Placeholder]" >> "$review_file"
+      echo "- Major components: [Placeholder]" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "## Architecture Assessment" >> "$review_file"
+      echo "- **Modularity**: Placeholder analysis" >> "$review_file"
+      echo "- **Scalability**: Placeholder analysis" >> "$review_file"
+      echo "- **Maintainability**: Placeholder analysis" >> "$review_file"
+      echo "- **Security**: Placeholder analysis" >> "$review_file"
+      echo "- **Performance**: Placeholder analysis" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "## Key Findings" >> "$review_file"
+      echo "1. [Finding placeholder]" >> "$review_file"
+      echo "2. [Finding placeholder]" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "## Recommendations" >> "$review_file"
+      echo "- [Recommendation placeholder]" >> "$review_file"
+      echo "" >> "$review_file"
+      echo "*For interactive deep analysis, use Goose with --ultrathink --all-mcp*" >> "$review_file"
+
+      echo "✓ Architecture review created: $review_file"
+
+  - name: Technical Debt Assessment
+    action: assess
+    flags:
+      - --think-hard
+    script: |
+      month=$(date +%Y-%m)
+      debt_file="claudedocs/architecture/tech-debt-$month.md"
+
+      echo "# Technical Debt Assessment" > "$debt_file"
+      echo "" >> "$debt_file"
+      echo "**Month**: $(date +%Y-%m)" >> "$debt_file"
+      echo "" >> "$debt_file"
+      echo "## Debt Categories" >> "$debt_file"
+      echo "- **Code Quality**: TBD" >> "$debt_file"
+      echo "- **Architecture**: TBD" >> "$debt_file"
+      echo "- **Testing**: TBD" >> "$debt_file"
+      echo "- **Documentation**: TBD" >> "$debt_file"
+      echo "- **Dependencies**: TBD" >> "$debt_file"
+      echo "" >> "$debt_file"
+      echo "## High Priority Items" >> "$debt_file"
+      echo "1. [Item placeholder]" >> "$debt_file"
+      echo "2. [Item placeholder]" >> "$debt_file"
+      echo "" >> "$debt_file"
+      echo "## Debt Ratio" >> "$debt_file"
+      echo "- Estimated ratio: TBD" >> "$debt_file"
+      echo "- Trend: TBD" >> "$debt_file"
+      echo "" >> "$debt_file"
+      echo "*For detailed assessment, use Goose with --think-hard*" >> "$debt_file"
+
+      echo "✓ Tech debt assessment created: $debt_file"
+
+  - name: Dependency Audit
+    action: audit
+    script: |
+      month=$(date +%Y-%m)
+
+      # Run dependency audits if pnpm/npm available
+      if command -v pnpm &> /dev/null; then
+        pnpm audit --json > "claudedocs/architecture/dependency-audit-$month.json" 2>/dev/null || \
+          echo '{"status": "audit not available"}' > "claudedocs/architecture/dependency-audit-$month.json"
+
+        pnpm outdated --json > "claudedocs/architecture/outdated-$month.json" 2>/dev/null || \
+          echo '{"status": "outdated check not available"}' > "claudedocs/architecture/outdated-$month.json"
+
+        echo "✓ Dependency audit completed"
+      else
+        echo '{"status": "pnpm not available"}' > "claudedocs/architecture/dependency-audit-$month.json"
+        echo '{"status": "pnpm not available"}' > "claudedocs/architecture/outdated-$month.json"
+        echo "⚠ pnpm not available, placeholder created"
+      fi
+
+  - name: Performance Benchmarks
+    action: benchmark
+    script: |
+      month=$(date +%Y-%m)
+      benchmark_file="test-logs/benchmark-$month.log"
+
+      echo "=== Performance Benchmarks ===" > "$benchmark_file"
+      echo "Month: $(date +%Y-%m)" >> "$benchmark_file"
+      echo "" >> "$benchmark_file"
+      echo "Status: Placeholder for performance testing" >> "$benchmark_file"
+      echo "" >> "$benchmark_file"
+      echo "To implement:" >> "$benchmark_file"
+      echo "1. Set up performance test suite" >> "$benchmark_file"
+      echo "2. Run benchmarks with consistent conditions" >> "$benchmark_file"
+      echo "3. Compare against baseline" >> "$benchmark_file"
+      echo "4. Report regressions" >> "$benchmark_file"
+      echo "" >> "$benchmark_file"
+      echo "*Use Goose with --scope project --focus performance --benchmark*" >> "$benchmark_file"
+
+      echo "✓ Benchmark log created: $benchmark_file"
+
+  - name: Security Scan
+    action: security
+    script: |
+      month=$(date +%Y-%m)
+      security_file="claudedocs/architecture/security-$month.md"
+
+      echo "# Security Analysis" > "$security_file"
+      echo "" >> "$security_file"
+      echo "**Month**: $(date +%Y-%m)" >> "$security_file"
+      echo "" >> "$security_file"
+      echo "## Security Domains" >> "$security_file"
+      echo "- **Authentication**: Placeholder" >> "$security_file"
+      echo "- **Authorization**: Placeholder" >> "$security_file"
+      echo "- **Data Protection**: Placeholder" >> "$security_file"
+      echo "- **API Security**: Placeholder" >> "$security_file"
+      echo "- **Dependencies**: Placeholder" >> "$security_file"
+      echo "" >> "$security_file"
+      echo "## Vulnerabilities" >> "$security_file"
+      echo "- Critical: TBD" >> "$security_file"
+      echo "- High: TBD" >> "$security_file"
+      echo "- Medium: TBD" >> "$security_file"
+      echo "- Low: TBD" >> "$security_file"
+      echo "" >> "$security_file"
+      echo "## Recommendations" >> "$security_file"
+      echo "- [Security recommendation placeholder]" >> "$security_file"
+      echo "" >> "$security_file"
+      echo "*For comprehensive analysis, use Goose with --scope system --focus security*" >> "$security_file"
+
+      echo "✓ Security analysis created: $security_file"
+
+  - name: Refactoring Plan
+    action: plan
+    flags:
+      - --brainstorm
+      - --task-manage
+    script: |
+      month=$(date +%Y-%m)
+      refactor_file="claudedocs/plans/refactoring-$month.md"
+
+      echo "# Refactoring Roadmap" > "$refactor_file"
+      echo "" >> "$refactor_file"
+      echo "**Month**: $(date +%Y-%m)" >> "$refactor_file"
+      echo "" >> "$refactor_file"
+      echo "## Priorities" >> "$refactor_file"
+      echo "1. High: [Priority item placeholder]" >> "$refactor_file"
+      echo "2. Medium: [Priority item placeholder]" >> "$refactor_file"
+      echo "3. Low: [Priority item placeholder]" >> "$refactor_file"
+      echo "" >> "$refactor_file"
+      echo "## Architectural Improvements" >> "$refactor_file"
+      echo "- [Improvement placeholder]" >> "$refactor_file"
+      echo "" >> "$refactor_file"
+      echo "## Timeline" >> "$refactor_file"
+      echo "- Q1: [Milestone placeholder]" >> "$refactor_file"
+      echo "- Q2: [Milestone placeholder]" >> "$refactor_file"
+      echo "" >> "$refactor_file"
+      echo "*For interactive planning, use Goose with /sc:brainstorm*" >> "$refactor_file"
+
+      echo "✓ Refactoring plan created: $refactor_file"
+
+  - name: Business Panel Review
+    action: business_review
+    script: |
+      month=$(date +%Y-%m)
+      business_file="claudedocs/architecture/business-review-$month.md"
+
+      echo "# Business Panel Review" > "$business_file"
+      echo "" >> "$business_file"
+      echo "**Month**: $(date +%Y-%m)" >> "$business_file"
+      echo "**Experts**: Meadows (Systems), Collins (Excellence), Drucker (Management)" >> "$business_file"
+      echo "" >> "$business_file"
+      echo "## Strategic Analysis" >> "$business_file"
+      echo "- [Strategic insight placeholder]" >> "$business_file"
+      echo "" >> "$business_file"
+      echo "## System Dynamics (Meadows)" >> "$business_file"
+      echo "- Leverage points: [Placeholder]" >> "$business_file"
+      echo "- Feedback loops: [Placeholder]" >> "$business_file"
+      echo "" >> "$business_file"
+      echo "## Execution Excellence (Collins)" >> "$business_file"
+      echo "- Discipline assessment: [Placeholder]" >> "$business_file"
+      echo "- Flywheel analysis: [Placeholder]" >> "$business_file"
+      echo "" >> "$business_file"
+      echo "## Management Fundamentals (Drucker)" >> "$business_file"
+      echo "- Value creation: [Placeholder]" >> "$business_file"
+      echo "- Resource allocation: [Placeholder]" >> "$business_file"
+      echo "" >> "$business_file"
+      echo "*For interactive panel discussion, use Goose with /sc:business-panel*" >> "$business_file"
+
+      echo "✓ Business review created: $business_file"
+
+  - name: Generate Roadmap
+    action: roadmap
+    flags:
+      - --task-manage
+    script: |
+      # Calculate next month
+      next_month=$(date -v+1m +%Y-%m 2>/dev/null || date --date="next month" +%Y-%m 2>/dev/null || date +%Y-%m)
+      roadmap_file="claudedocs/plans/roadmap-$next_month.md"
+
+      echo "# Development Roadmap" > "$roadmap_file"
+      echo "" >> "$roadmap_file"
+      echo "**Target Month**: $next_month" >> "$roadmap_file"
+      echo "**Generated**: $(date +%Y-%m-%d)" >> "$roadmap_file"
+      echo "" >> "$roadmap_file"
+      echo "## Objectives" >> "$roadmap_file"
+      echo "1. [Objective placeholder]" >> "$roadmap_file"
+      echo "2. [Objective placeholder]" >> "$roadmap_file"
+      echo "" >> "$roadmap_file"
+      echo "## Milestones" >> "$roadmap_file"
+      echo "- Week 1: [Milestone placeholder]" >> "$roadmap_file"
+      echo "- Week 2: [Milestone placeholder]" >> "$roadmap_file"
+      echo "- Week 3: [Milestone placeholder]" >> "$roadmap_file"
+      echo "- Week 4: [Milestone placeholder]" >> "$roadmap_file"
+      echo "" >> "$roadmap_file"
+      echo "## Success Criteria" >> "$roadmap_file"
+      echo "- [Criteria placeholder]" >> "$roadmap_file"
+      echo "" >> "$roadmap_file"
+      echo "*Generated from monthly architecture review*" >> "$roadmap_file"
+
+      echo "✓ Roadmap created: $roadmap_file"
+
+  - name: Save Session
+    action: checkpoint
+    script: |
+      month=$(date +%Y-%m)
+      session_file=".goose/sessions/architecture-$month.log"
+      echo "Architecture review completed at $(date)" > "$session_file"
+      echo "✓ Session saved: $session_file"
+
+outputs:
+  - claudedocs/architecture/monthly-review-{{month}}.md
+  - claudedocs/architecture/tech-debt-{{month}}.md
+  - claudedocs/architecture/dependency-audit-{{month}}.json
+  - claudedocs/architecture/security-{{month}}.md
+  - claudedocs/architecture/business-review-{{month}}.md
+  - claudedocs/plans/refactoring-{{month}}.md
+  - claudedocs/plans/roadmap-{{next_month}}.md
+
+quality_gates:
+  - name: critical_security
+    check: "No critical security vulnerabilities"
+    action: fail
+
+  - name: technical_debt
+    check: "Technical debt ratio < 20%"
+    action: warn
+
+  - name: performance_regression
+    check: "No performance regressions > 10%"
+    action: fail
+
+notifications:
+  success: "✅ Monthly architecture review completed"
+  failure: "❌ Review failed: {{error}}"
+  warning: "⚠️ Review completed with warnings: {{warnings}}"

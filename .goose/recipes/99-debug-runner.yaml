@@ -1,0 +1,199 @@
+---
+name: debug-runner
+description: Debug and validate recipe runner fixes
+version: 1.0.1
+schedule: "manual"
+
+metadata:
+  category: testing
+  framework: superclaude
+  priority: critical
+  duration_minutes: 5
+
+steps:
+  - name: Verify YQ Installation
+    action: check_yq
+    script: |
+      echo "=== Checking yq installation ==="
+      if command -v yq &> /dev/null; then
+        echo "✓ yq is installed: $(which yq)"
+        echo "✓ yq version: $(yq --version)"
+      else
+        echo "✗ yq is NOT installed"
+        echo "  Install with: brew install yq"
+        exit 1
+      fi
+
+  - name: Test Script Extraction
+    action: test_extraction
+    script: |
+      echo "=== Testing script extraction ==="
+
+      # Test extracting first step's script
+      step_script=$(yq eval ".steps[0].script" .goose/recipes/00-test-harness.yaml)
+      if [ -n "$step_script" ]; then
+        echo "✓ Successfully extracted step script"
+        echo "  Script lines: $(echo "$step_script" | wc -l)"
+      else
+        echo "✗ Failed to extract step script"
+        exit 1
+      fi
+
+      # Test extracting step name
+      step_name=$(yq eval ".steps[0].name" .goose/recipes/00-test-harness.yaml)
+      if [ -n "$step_name" ]; then
+        echo "✓ Successfully extracted step name: $step_name"
+      else
+        echo "✗ Failed to extract step name"
+        exit 1
+      fi
+
+  - name: Test Recipe Count
+    action: count_recipes
+    script: |
+      echo "=== Counting available recipes ==="
+
+      recipe_count=0
+      for recipe in .goose/recipes/*.yaml; do
+        if [ -f "$recipe" ]; then
+          recipe_name=$(basename "$recipe" .yaml)
+          ((recipe_count++))
+          echo "  Found: $recipe_name"
+        fi
+      done
+
+      echo "✓ Total recipes: $recipe_count"
+      if [ $recipe_count -lt 7 ]; then
+        echo "⚠ Warning: Expected at least 7 recipes"
+      fi
+
+  - name: Validate Directory Structure
+    action: check_dirs
+    script: |
+      echo "=== Validating directory structure ==="
+
+      required_dirs=(
+        "claudedocs/plans"
+        "claudedocs/research"
+        "claudedocs/architecture"
+        "claudedocs/reflections"
+        "test-logs"
+        ".goose/logs"
+        ".goose/recipes"
+      )
+
+      all_good=true
+      for dir in "${required_dirs[@]}"; do
+        if [ -d "$dir" ]; then
+          echo "  ✓ $dir"
+        else
+          echo "  ✗ $dir (missing)"
+          all_good=false
+        fi
+      done
+
+      if $all_good; then
+        echo "✓ All directories present"
+      else
+        echo "⚠ Some directories missing - will be created by recipes"
+      fi
+
+  - name: Generate Debug Report
+    action: create_report
+    script: |
+      echo "=== Generating debug report ==="
+
+      report_file="claudedocs/plans/debug-report-$(date +%Y%m%d-%H%M%S).md"
+      mkdir -p claudedocs/plans
+
+      echo "# Debug Runner Report" > "$report_file"
+      echo "" >> "$report_file"
+      echo "**Date**: $(date +"%Y-%m-%d %H:%M:%S")" >> "$report_file"
+      echo "**Status**: ✅ Debug checks completed" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "## Environment" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "### YQ Installation" >> "$report_file"
+      echo "- Command: $(which yq || echo "NOT INSTALLED")" >> "$report_file"
+      echo "- Version: $(yq --version 2>&1 || echo "N/A")" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "### Bash Version" >> "$report_file"
+      echo "- Version: $BASH_VERSION" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "### Recipe Runner" >> "$report_file"
+      echo "- Location: .goose/run-recipes.sh" >> "$report_file"
+      echo "- Executable: $([ -x .goose/run-recipes.sh ] && echo "Yes" || echo "No")" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "## Recipe Statistics" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "### Available Recipes" >> "$report_file"
+
+      # List all recipes
+      for recipe in .goose/recipes/*.yaml; do
+        if [ -f "$recipe" ]; then
+          recipe_name=$(basename "$recipe" .yaml)
+          description=$(grep "^description:" "$recipe" | cut -d: -f2- | sed 's/^[[:space:]]*//' || echo "No description")
+          step_count=$(yq eval '.steps | length' "$recipe" 2>/dev/null || echo "?")
+          echo "- **$recipe_name**: $description ($step_count steps)" >> "$report_file"
+        fi
+      done
+
+      echo "" >> "$report_file"
+      echo "## Fix Status" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "### run-recipes.sh Updates" >> "$report_file"
+      echo "- ✅ Fixed multi-line script processing" >> "$report_file"
+      echo "- ✅ Now executes entire script blocks as units" >> "$report_file"
+      echo "- ✅ Added step name extraction for better logging" >> "$report_file"
+      echo "- ✅ Changed from line-by-line to index-based iteration" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "### What Was Fixed" >> "$report_file"
+      echo "The original runner was:" >> "$report_file"
+      echo "1. Extracting ALL scripts with \`.steps[].script\`" >> "$report_file"
+      echo "2. Processing them line-by-line with \`read\`" >> "$report_file"
+      echo "3. Executing each line separately with \`eval\`" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "The fixed runner now:" >> "$report_file"
+      echo "1. Iterates through steps by index" >> "$report_file"
+      echo "2. Extracts each complete script block" >> "$report_file"
+      echo "3. Executes entire block with \`bash -c\`" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "## Next Steps" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "1. **Test the fix**:" >> "$report_file"
+      echo "   \`\`\`bash" >> "$report_file"
+      echo "   ./.goose/run-recipes.sh run 00-test-harness" >> "$report_file"
+      echo "   \`\`\`" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "2. **Run comprehensive tests**:" >> "$report_file"
+      echo "   \`\`\`bash" >> "$report_file"
+      echo "   ./.goose/test-all-recipes.sh" >> "$report_file"
+      echo "   \`\`\`" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "3. **Check logs if failures occur**:" >> "$report_file"
+      echo "   \`\`\`bash" >> "$report_file"
+      echo "   ls -lt .goose/logs/*.log | head -3" >> "$report_file"
+      echo "   \`\`\`" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "4. **Review test report**:" >> "$report_file"
+      echo "   \`\`\`bash" >> "$report_file"
+      echo "   cat .goose/test-report-*.md" >> "$report_file"
+      echo "   \`\`\`" >> "$report_file"
+      echo "" >> "$report_file"
+      echo "---" >> "$report_file"
+      echo "*Generated by debug-runner recipe*" >> "$report_file"
+
+      echo "✓ Debug report created: $report_file"
+      echo ""
+      echo "============================================"
+      echo "  Debug runner completed successfully!"
+      echo "============================================"
+      echo ""
+      echo "Next: Run './.goose/run-recipes.sh run 00-test-harness'"
+
+outputs:
+  - claudedocs/plans/debug-report-{{timestamp}}.md
+
+notifications:
+  success: "✅ Debug runner completed - ready to test"
+  failure: "❌ Debug runner failed: {{error}}"
